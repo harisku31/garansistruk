@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Struk Garansi</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f2f4f8;
+            padding: 30px 15px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* =========================
+           HEADER WEBSITE
+        ========================= */
+
+        .header {
+            position: relative;
+            min-height: 80px;
+            margin-bottom: 25px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .website-logo {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+
+            width: 65px;
+            height: 65px;
+
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .header-text {
+            width: 100%;
+            text-align: center;
+        }
+
+        .header-text h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header-text p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus {
+            border-color: #111;
+        }
+
+        /* =========================
+           GARANSI
+        ========================= */
+
+        .garansi-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .garansi-options label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .garansi-options input {
+            display: none;
+        }
+
+        .garansi-box {
+            display: block;
+            padding: 15px;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        .garansi-options input:checked + .garansi-box {
+            border-color: #111;
+            background: #111;
+            color: white;
+        }
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        button {
+            width: 100%;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            background: #111;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        /* =========================
+           STRUK
+        ========================= */
+
+        .struk {
+            display: none;
+        }
+
+        .struk.active {
+            display: block;
+        }
+
+        .struk-header {
+            text-align: left;
+            border-bottom: 2px dashed #ddd;
+            padding-bottom: 18px;
+            margin-bottom: 18px;
+        }
+
+        .struk-logo {
+            display: block;
+
+            width: 75px;
+            height: 75px;
+
+            object-fit: contain;
+            border-radius: 12px;
+
+            margin-bottom: 10px;
+        }
+
+        .struk-header h2 {
+            margin-bottom: 5px;
+        }
+
+        .struk-header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .kode {
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 12px;
+
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* =========================
+           DETAIL
+        ========================= */
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+
+            padding: 11px 0;
+
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail span:first-child {
+            color: #777;
+        }
+
+        .detail span:last-child {
+            font-weight: bold;
+            text-align: right;
+            word-break: break-word;
+        }
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status {
+            margin-top: 18px;
+
+            padding: 14px;
+
+            background: #eaf8ee;
+            color: #187a35;
+
+            border-radius: 10px;
+
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .print-btn {
+            margin-top: 15px;
+            background: #444;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 500px) {
+
+            body {
+                padding: 20px 10px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .website-logo {
+                width: 55px;
+                height: 55px;
+            }
+
+            .header-text h1 {
+                font-size: 23px;
+            }
+
+            .header-text p {
+                font-size: 12px;
+            }
+
+            .detail {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .detail span:last-child {
+                text-align: left;
+            }
+
+            .garansi-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================
+           PRINT
+        ========================= */
+
+        @media print {
+
+            @page {
+                margin: 15mm;
+            }
+
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .form-card,
+            .header,
+            .print-btn {
+                display: none !important;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+
+            .struk {
+                display: block !important;
+
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+
+                border-radius: 0;
+            }
+
+            .struk-header {
+                text-align: left;
+            }
+
+            .struk-logo {
+                display: block !important;
+
+                width: 75px;
+                height: 75px;
+            }
+
+            .status {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =========================
+         HEADER WEBSITE
+    ========================= -->
+
+    <div class="header">
+
+        <!-- LOGO DI POJOK KIRI -->
+
+        <img
+            src="chaizz.png"
+            class="website-logo"
+            alt="Logo"
+        >
+
+        <!-- JUDUL TETAP DI TENGAH -->
+
+        <div class="header-text">
+
+            <h1>
+                Struk Garansi
+            </h1>
+
+            <p>
+                Form pencatatan garansi pembelian
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         FORM
+    ========================= -->
+
+    <div class="card form-card">
+
+        <!-- NAMA -->
+
+        <div class="form-group">
+
+            <label for="nama">
+                Nama Pembeli
+            </label>
+
+            <input
+                type="text"
+                id="nama"
+                placeholder="Masukkan nama pembeli"
+            >
+
+        </div>
+
+
+        <!-- GMAIL -->
+
+        <div class="form-group">
+
+            <label for="gmail">
+                Gmail
+            </label>
+
+            <input
+                type="email"
+                id="gmail"
+                placeholder="contoh@gmail.com"
+            >
+
+        </div>
+
+
+        <!-- ITEM -->
+
+        <div class="form-group">
+
+            <label for="item">
+                Jenis Item Pembelian
+            </label>
+
+            <input
+                type="text"
+                id="item"
+                placeholder="Contoh: Akun Premium"
+            >
+
+        </div>
+
+
+        <!-- TANGGAL -->
+
+        <div class="form-group">
+
+            <label for="tanggal">
+                Tanggal Pembelian
+            </label>
+
+            <input
+                type="date"
+                id="tanggal"
+            >
+
+        </div>
+
+
+        <!-- JAM -->
+
+        <div class="form-group">
+
+            <label for="jam">
+                Jam Pembelian
+            </label>
+
+            <input
+                type="time"
+                id="jam"
+            >
+
+        </div>
+
+
+        <!-- GARANSI -->
+
+        <div class="form-group">
+
+            <label>
+                Pilih Garansi
+            </label>
+
+            <div class="garansi-options">
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="garansi"
+                        value="7"
+                    >
+
+                    <span class="garansi-box">
+                        Garansi 7 Hari
+                    </span>
+
+                </label>
+
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="garansi"
+                        value="28"
+                    >
+
+                    <span class="garansi-box">
+                        Garansi 28 Hari
+                    </span>
+
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUTTON -->
+
+        <button onclick="buatStruk()">
+            Buat Struk Garansi
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         HASIL STRUK
+    ========================= -->
+
+    <div
+        class="card struk"
+        id="struk"
+    >
+
+        <div class="struk-header">
+
+            <!-- LOGO STRUK DI KIRI -->
+
+            <img
+                src="chaizz.png"
+                class="struk-logo"
+                alt="Logo"
+            >
+
+            <h2>
+                STRUK GARANSI
+            </h2>
+
+            <p>
+                BUKTI GARANSI PEMBELIAN
+            </p>
+
+
+            <!-- KODE GARANSI -->
+
+            <div
+                class="kode"
+                id="kodeGaransi"
+            >
+                -
+            </div>
+
+        </div>
+
+
+        <!-- NAMA -->
+
+        <div class="detail">
+
+            <span>
+                Nama
+            </span>
+
+            <span id="hasilNama">
+                -
+            </span>
+
+        </div>
+
+
+        <!-- GMAIL -->
+
+        <div class="detail">
+
+            <span>
+                Gmail
+            </span>
+
+            <span id="hasilGmail">
+                -
+            </span>
+
+        </div>
+
+
+        <!-- ITEM -->
+
+        <div class="detail">
+
+            <span>
+                Item Pembelian
+            </span>
+
+            <span id="hasilItem">
+                -
+            </span>
+
+        </div>
+
+
+        <!-- TANGGAL -->
+
+        <div class="detail">
+
+            <span>
+                Tanggal Pembelian
+            </span>
+
+            <span id="hasilTanggal">
+                -
+            </span>
+
+        </div>
+
+
+        <!-- JAM -->
+
+        <div class="detail">
+
+            <span>
+                Jam Pembelian
+            </span>
+
+            <span id="hasilJam">
+                -
+            </span>
+
+        </div>
+
+
+        <!-- MASA GARANSI -->
+
+        <div class="detail">
+
+            <span>
+                Masa Garansi
+            </span>
+
+            <span id="hasilGaransi">
+                -
+            </span>
+
+        </div>
+
+
+        <!-- GARANSI BERAKHIR -->
+
+        <div class="detail">
+
+            <span>
+                Garansi Berakhir
+            </span>
+
+            <span id="hasilBerakhir">
+                -
+            </span>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div
+            class="status"
+            id="statusGaransi"
+        >
+            GARANSI AKTIF
+        </div>
+
+
+        <!-- PRINT -->
+
+        <button
+            class="print-btn"
+            onclick="window.print()"
+        >
+            Cetak / Simpan PDF
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /* =========================
+       KODE GARANSI
+    ========================= */
+
+    function buatKode() {
+
+        const waktu =
+            Date.now()
+            .toString()
+            .slice(-8);
+
+        const random =
+            Math.floor(
+                100 +
+                Math.random() * 900
+            );
+
+        return (
+            "GAR-" +
+            waktu +
+            "-" +
+            random
+        );
+    }
+
+
+    /* =========================
+       FORMAT TANGGAL
+    ========================= */
+
+    function formatTanggal(tanggal) {
+
+        const options = {
+
+            day: "2-digit",
+
+            month: "long",
+
+            year: "numeric"
+
+        };
+
+        return tanggal.toLocaleDateString(
+            "id-ID",
+            options
+        );
+    }
+
+
+    /* =========================
+       BUAT STRUK
+    ========================= */
+
+    function buatStruk() {
+
+        const nama =
+            document
+            .getElementById("nama")
+            .value
+            .trim();
+
+
+        const gmail =
+            document
+            .getElementById("gmail")
+            .value
+            .trim();
+
+
+        const item =
+            document
+            .getElementById("item")
+            .value
+            .trim();
+
+
+        const tanggal =
+            document
+            .getElementById("tanggal")
+            .value;
+
+
+        const jam =
+            document
+            .getElementById("jam")
+            .value;
+
+
+        const garansi =
+            document.querySelector(
+                'input[name="garansi"]:checked'
+            );
+
+
+        /* VALIDASI */
+
+        if (
+            !nama ||
+            !gmail ||
+            !item ||
+            !tanggal ||
+            !jam ||
+            !garansi
+        ) {
+
+            alert(
+                "Harap lengkapi semua data terlebih dahulu!"
+            );
+
+            return;
+        }
+
+
+        /* VALIDASI GMAIL */
+
+        const gmailPattern =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+        if (
+            !gmailPattern.test(gmail)
+        ) {
+
+            alert(
+                "Masukkan alamat Gmail yang valid!"
+            );
+
+            return;
+        }
+
+
+        /* JUMLAH HARI GARANSI */
+
+        const jumlahHari =
+            parseInt(
+                garansi.value
+            );
+
+
+        /* TANGGAL PEMBELIAN */
+
+        const tanggalPembelian =
+            new Date(
+                tanggal +
+                "T" +
+                jam
+            );
+
+
+        /* TANGGAL BERAKHIR */
+
+        const tanggalBerakhir =
+            new Date(
+                tanggalPembelian
+            );
+
+
+        tanggalBerakhir.setDate(
+            tanggalBerakhir.getDate()
+            +
+            jumlahHari
+        );
+
+
+        /* TAMPILKAN DATA */
+
+        document
+            .getElementById("hasilNama")
+            .textContent =
+            nama;
+
+
+        document
+            .getElementById("hasilGmail")
+            .textContent =
+            gmail;
+
+
+        document
+            .getElementById("hasilItem")
+            .textContent =
+            item;
+
+
+        document
+            .getElementById("hasilTanggal")
+            .textContent =
+            formatTanggal(
+                tanggalPembelian
+            );
+
+
+        document
+            .getElementById("hasilJam")
+            .textContent =
+            jam;
+
+
+        document
+            .getElementById("hasilGaransi")
+            .textContent =
+            jumlahHari +
+            " Hari";
+
+
+        document
+            .getElementById("hasilBerakhir")
+            .textContent =
+            formatTanggal(
+                tanggalBerakhir
+            ) +
+            " • " +
+            jam;
+
+
+        /* KODE GARANSI */
+
+        document
+            .getElementById("kodeGaransi")
+            .textContent =
+            buatKode();
+
+
+        /* STATUS */
+
+        document
+            .getElementById("statusGaransi")
+            .textContent =
+            "GARANSI AKTIF";
+
+
+        /* TAMPILKAN STRUK */
+
+        document
+            .getElementById("struk")
+            .classList
+            .add("active");
+
+
+        /* SCROLL KE STRUK */
+
+        document
+            .getElementById("struk")
+            .scrollIntoView({
+
+                behavior: "smooth"
+
+            });
+
+    }
+
+</script>
+
+</body>
+</html>
