@@ -35,6 +35,7 @@
             min-height: 80px;
             margin-bottom: 25px;
             text-align: center;
+
             display: flex;
             align-items: center;
             justify-content: center;
@@ -44,6 +45,7 @@
             position: absolute;
             left: 0;
             top: 50%;
+
             transform: translateY(-50%);
 
             width: 65px;
@@ -76,7 +78,10 @@
             background: white;
             border-radius: 18px;
             padding: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.08);
+
             margin-bottom: 20px;
         }
 
@@ -96,10 +101,14 @@
 
         input {
             width: 100%;
+
             padding: 13px;
+
             border: 1px solid #ddd;
             border-radius: 10px;
+
             font-size: 15px;
+
             outline: none;
             background: white;
         }
@@ -109,12 +118,14 @@
         }
 
         /* =========================
-           GARANSI
+           PILIHAN GARANSI
         ========================= */
 
         .garansi-options {
             display: grid;
+
             grid-template-columns: 1fr 1fr;
+
             gap: 10px;
         }
 
@@ -129,16 +140,23 @@
 
         .garansi-box {
             display: block;
+
             padding: 15px;
+
             text-align: center;
+
             border: 2px solid #ddd;
+
             border-radius: 10px;
+
             transition: 0.2s;
         }
 
         .garansi-options input:checked + .garansi-box {
             border-color: #111;
+
             background: #111;
+
             color: white;
         }
 
@@ -148,14 +166,23 @@
 
         button {
             width: 100%;
+
             border: none;
+
             padding: 14px;
+
             border-radius: 10px;
+
             background: #111;
+
             color: white;
+
             font-size: 16px;
+
             font-weight: bold;
+
             cursor: pointer;
+
             margin-top: 5px;
         }
 
@@ -176,40 +203,66 @@
         }
 
         .struk-header {
-            text-align: left;
+            position: relative;
+
+            text-align: center;
+
             border-bottom: 2px dashed #ddd;
+
             padding-bottom: 18px;
+
             margin-bottom: 18px;
+
+            min-height: 115px;
         }
 
+        /* LOGO KIRI */
+
         .struk-logo {
-            display: block;
+            position: absolute;
+
+            left: 0;
+
+            top: 0;
 
             width: 75px;
+
             height: 75px;
 
             object-fit: contain;
-            border-radius: 12px;
 
-            margin-bottom: 10px;
+            border-radius: 12px;
         }
 
+        /* JUDUL TETAP DI TENGAH */
+
         .struk-header h2 {
+            padding-top: 10px;
+
             margin-bottom: 5px;
         }
 
         .struk-header p {
             color: #777;
+
             font-size: 14px;
         }
 
+        /* =========================
+           KODE GARANSI
+        ========================= */
+
         .kode {
             background: #f1f1f1;
+
             padding: 10px;
+
             border-radius: 8px;
+
             margin-top: 12px;
 
             font-weight: bold;
+
             letter-spacing: 1px;
         }
 
@@ -219,7 +272,9 @@
 
         .detail {
             display: flex;
+
             justify-content: space-between;
+
             gap: 15px;
 
             padding: 11px 0;
@@ -233,7 +288,9 @@
 
         .detail span:last-child {
             font-weight: bold;
+
             text-align: right;
+
             word-break: break-word;
         }
 
@@ -247,16 +304,19 @@
             padding: 14px;
 
             background: #eaf8ee;
+
             color: #187a35;
 
             border-radius: 10px;
 
             text-align: center;
+
             font-weight: bold;
         }
 
         .print-btn {
             margin-top: 15px;
+
             background: #444;
         }
 
@@ -287,8 +347,18 @@
                 font-size: 12px;
             }
 
+            .struk-logo {
+                width: 65px;
+                height: 65px;
+            }
+
+            .struk-header {
+                min-height: 105px;
+            }
+
             .detail {
                 flex-direction: column;
+
                 gap: 4px;
             }
 
@@ -313,6 +383,7 @@
 
             body {
                 background: white;
+
                 padding: 0;
             }
 
@@ -330,25 +401,37 @@
                 display: block !important;
 
                 box-shadow: none;
+
                 margin: 0;
+
                 padding: 0;
 
                 border-radius: 0;
             }
 
             .struk-header {
-                text-align: left;
+                position: relative;
+
+                text-align: center;
             }
 
             .struk-logo {
                 display: block !important;
 
+                position: absolute;
+
+                left: 0;
+
+                top: 0;
+
                 width: 75px;
+
                 height: 75px;
             }
 
             .status {
                 -webkit-print-color-adjust: exact;
+
                 print-color-adjust: exact;
             }
         }
@@ -365,7 +448,7 @@
 
     <div class="header">
 
-        <!-- LOGO DI POJOK KIRI -->
+        <!-- LOGO WEBSITE -->
 
         <img
             src="chaizz.png"
@@ -373,7 +456,7 @@
             alt="Logo"
         >
 
-        <!-- JUDUL TETAP DI TENGAH -->
+        <!-- JUDUL TENGAH -->
 
         <div class="header-text">
 
@@ -391,7 +474,7 @@
 
 
     <!-- =========================
-         FORM
+         FORM GARANSI
     ========================= -->
 
     <div class="card form-card">
@@ -430,7 +513,41 @@
         </div>
 
 
-        <!-- ITEM -->
+        <!-- WHATSAPP -->
+
+        <div class="form-group">
+
+            <label for="whatsapp">
+                Nomor WhatsApp
+            </label>
+
+            <input
+                type="tel"
+                id="whatsapp"
+                placeholder="Contoh: 081234567890"
+            >
+
+        </div>
+
+
+        <!-- NOMOR TELEPON -->
+
+        <div class="form-group">
+
+            <label for="telepon">
+                Nomor Telepon
+            </label>
+
+            <input
+                type="tel"
+                id="telepon"
+                placeholder="Contoh: 081234567890"
+            >
+
+        </div>
+
+
+        <!-- JENIS ITEM -->
 
         <div class="form-group">
 
@@ -441,7 +558,7 @@
             <input
                 type="text"
                 id="item"
-                placeholder="Contoh: Akun Premium"
+                placeholder="Contoh: ChatGPT Premium"
             >
 
         </div>
@@ -489,20 +606,24 @@
 
             <div class="garansi-options">
 
+                <!-- 6 DAY -->
+
                 <label>
 
                     <input
                         type="radio"
                         name="garansi"
-                        value="7"
+                        value="6"
                     >
 
                     <span class="garansi-box">
-                        Garansi 7 Hari
+                        Garansi 6 Day
                     </span>
 
                 </label>
 
+
+                <!-- 28 DAY -->
 
                 <label>
 
@@ -513,7 +634,41 @@
                     >
 
                     <span class="garansi-box">
-                        Garansi 28 Hari
+                        Garansi 28 Day
+                    </span>
+
+                </label>
+
+
+                <!-- 12 MONTH -->
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="garansi"
+                        value="12month"
+                    >
+
+                    <span class="garansi-box">
+                        Garansi 12 Month
+                    </span>
+
+                </label>
+
+
+                <!-- 18 MONTH -->
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="garansi"
+                        value="18month"
+                    >
+
+                    <span class="garansi-box">
+                        Garansi 18 Month
                     </span>
 
                 </label>
@@ -543,13 +698,15 @@
 
         <div class="struk-header">
 
-            <!-- LOGO STRUK DI KIRI -->
+            <!-- LOGO DI KIRI -->
 
             <img
                 src="chaizz.png"
                 class="struk-logo"
                 alt="Logo"
             >
+
+            <!-- JUDUL DI TENGAH -->
 
             <h2>
                 STRUK GARANSI
@@ -602,12 +759,42 @@
         </div>
 
 
+        <!-- WHATSAPP -->
+
+        <div class="detail">
+
+            <span>
+                Nomor WhatsApp
+            </span>
+
+            <span id="hasilWhatsapp">
+                -
+            </span>
+
+        </div>
+
+
+        <!-- TELEPON -->
+
+        <div class="detail">
+
+            <span>
+                Nomor Telepon
+            </span>
+
+            <span id="hasilTelepon">
+                -
+            </span>
+
+        </div>
+
+
         <!-- ITEM -->
 
         <div class="detail">
 
             <span>
-                Item Pembelian
+                Jenis Item
             </span>
 
             <span id="hasilItem">
@@ -647,7 +834,7 @@
         </div>
 
 
-        <!-- MASA GARANSI -->
+        <!-- GARANSI -->
 
         <div class="detail">
 
@@ -662,7 +849,7 @@
         </div>
 
 
-        <!-- GARANSI BERAKHIR -->
+        <!-- BERAKHIR -->
 
         <div class="detail">
 
@@ -753,6 +940,67 @@
 
 
     /* =========================
+       HITUNG TANGGAL BERAKHIR
+    ========================= */
+
+    function hitungTanggalBerakhir(
+        tanggal,
+        durasi
+    ) {
+
+        const hasil =
+            new Date(tanggal);
+
+
+        /* 6 DAY */
+
+        if (durasi === "6") {
+
+            hasil.setDate(
+                hasil.getDate() + 6
+            );
+
+        }
+
+
+        /* 28 DAY */
+
+        else if (durasi === "28") {
+
+            hasil.setDate(
+                hasil.getDate() + 28
+            );
+
+        }
+
+
+        /* 12 MONTH */
+
+        else if (durasi === "12month") {
+
+            hasil.setMonth(
+                hasil.getMonth() + 12
+            );
+
+        }
+
+
+        /* 18 MONTH */
+
+        else if (durasi === "18month") {
+
+            hasil.setMonth(
+                hasil.getMonth() + 18
+            );
+
+        }
+
+
+        return hasil;
+    }
+
+
+    /* =========================
        BUAT STRUK
     ========================= */
 
@@ -768,6 +1016,20 @@
         const gmail =
             document
             .getElementById("gmail")
+            .value
+            .trim();
+
+
+        const whatsapp =
+            document
+            .getElementById("whatsapp")
+            .value
+            .trim();
+
+
+        const telepon =
+            document
+            .getElementById("telepon")
             .value
             .trim();
 
@@ -797,11 +1059,15 @@
             );
 
 
-        /* VALIDASI */
+        /* =========================
+           VALIDASI
+        ========================= */
 
         if (
             !nama ||
             !gmail ||
+            !whatsapp ||
+            !telepon ||
             !item ||
             !tanggal ||
             !jam ||
@@ -816,7 +1082,9 @@
         }
 
 
-        /* VALIDASI GMAIL */
+        /* =========================
+           VALIDASI GMAIL
+        ========================= */
 
         const gmailPattern =
             /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -834,15 +1102,9 @@
         }
 
 
-        /* JUMLAH HARI GARANSI */
-
-        const jumlahHari =
-            parseInt(
-                garansi.value
-            );
-
-
-        /* TANGGAL PEMBELIAN */
+        /* =========================
+           TANGGAL PEMBELIAN
+        ========================= */
 
         const tanggalPembelian =
             new Date(
@@ -852,22 +1114,41 @@
             );
 
 
-        /* TANGGAL BERAKHIR */
+        /* =========================
+           TANGGAL BERAKHIR
+        ========================= */
 
         const tanggalBerakhir =
-            new Date(
-                tanggalPembelian
+            hitungTanggalBerakhir(
+                tanggalPembelian,
+                garansi.value
             );
 
 
-        tanggalBerakhir.setDate(
-            tanggalBerakhir.getDate()
-            +
-            jumlahHari
-        );
+        /* =========================
+           NAMA GARANSI
+        ========================= */
+
+        const namaGaransi = {
+
+            "6":
+                "6 Day",
+
+            "28":
+                "28 Day",
+
+            "12month":
+                "12 Month",
+
+            "18month":
+                "18 Month"
+
+        };
 
 
-        /* TAMPILKAN DATA */
+        /* =========================
+           TAMPILKAN DATA
+        ========================= */
 
         document
             .getElementById("hasilNama")
@@ -879,6 +1160,18 @@
             .getElementById("hasilGmail")
             .textContent =
             gmail;
+
+
+        document
+            .getElementById("hasilWhatsapp")
+            .textContent =
+            whatsapp;
+
+
+        document
+            .getElementById("hasilTelepon")
+            .textContent =
+            telepon;
 
 
         document
@@ -898,14 +1191,16 @@
         document
             .getElementById("hasilJam")
             .textContent =
-            jam;
+            jam +
+            " WIB";
 
 
         document
             .getElementById("hasilGaransi")
             .textContent =
-            jumlahHari +
-            " Hari";
+            namaGaransi[
+                garansi.value
+            ];
 
 
         document
@@ -915,10 +1210,13 @@
                 tanggalBerakhir
             ) +
             " • " +
-            jam;
+            jam +
+            " WIB";
 
 
-        /* KODE GARANSI */
+        /* =========================
+           KODE GARANSI
+        ========================= */
 
         document
             .getElementById("kodeGaransi")
@@ -926,7 +1224,9 @@
             buatKode();
 
 
-        /* STATUS */
+        /* =========================
+           STATUS
+        ========================= */
 
         document
             .getElementById("statusGaransi")
@@ -934,7 +1234,9 @@
             "GARANSI AKTIF";
 
 
-        /* TAMPILKAN STRUK */
+        /* =========================
+           TAMPILKAN STRUK
+        ========================= */
 
         document
             .getElementById("struk")
@@ -942,7 +1244,9 @@
             .add("active");
 
 
-        /* SCROLL KE STRUK */
+        /* =========================
+           SCROLL
+        ========================= */
 
         document
             .getElementById("struk")
